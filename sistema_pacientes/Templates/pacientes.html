@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>👥 Gestión de Pacientes</h2>
+    <a href="{{ url_for('agregar_paciente') }}" class="btn btn-success">➕ Nuevo Paciente</a>
+</div>
+
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('buscar_paciente') }}" class="row g-3">
+            <div class="col-md-8">
+                <input type="text" class="form-control" name="termino_busqueda"
+                    placeholder="Buscar por nombre o apellido..." value="{{ termino_busqueda or '' }}">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">🔍 Buscar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="card">
+    <div class="card-body">
+        {% if pacientes %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Edad</th>
+                        <th>Género</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for paciente in pacientes %}
+                    <tr>
+                        <td><small>{{ paciente._id|string|truncate(8, True, '') }}</small></td>
+                        <td>{{ paciente.nombre }}</td>
+                        <td>{{ paciente.apellido }}</td>
+                        <td>{{ paciente.edad }} años</td>
+                        <td>{{ paciente.genero }}</td>
+                        <td>{{ paciente.telefono }}</td>
+                        <td>{{ paciente.email or '-' }}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{{ url_for('editar_paciente', paciente_id=paciente._id) }}"
+                                    class="btn btn-warning btn-sm" title="Editar paciente">
+                                    ✏️ Editar
+                                </a>
+                                <a href="{{ url_for('confirmar_eliminar', paciente_id=paciente._id) }}"
+                                    class="btn btn-danger btn-sm" title="Eliminar paciente">
+                                    🗑️ Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        
+        <div class="mt-3 text-muted">
+            <small>Total de pacientes: {{ pacientes|length }}</small>
+        </div>
+
+        {% else %}
+        <div class="text-center py-4">
+            <h4>No se encontraron pacientes</h4>
+            <p class="text-muted">
+                {% if termino_busqueda %}
+                No hay pacientes que coincidan con "{{ termino_busqueda }}"
+                {% else %}
+                No hay pacientes registrados en el sistema.
+                {% endif %}
+            </p>
+            <a href="{{ url_for('agregar_paciente') }}" class="btn btn-primary">
+                Agregar Primer Paciente
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

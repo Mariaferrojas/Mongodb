@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <div class="hero-section">
+            <h1 class="display-4 text-primary mb-4">🏥 Sistema de Gestión de Pacientes</h1>
+            <p class="lead mb-4">Sistema especializado para el registro y gestión de información médica de pacientes</p>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <h5 class="card-title">👥 Gestión de Pacientes</h5>
+                            <p class="card-text">Registra y administra la información completa de tus pacientes</p>
+                            <a href="{{ url_for('listar_pacientes') }}" class="btn btn-outline-primary">Ver Pacientes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <h5 class="card-title">➕ Nuevo Registro</h5>
+                            <p class="card-text">Agrega nuevos pacientes al sistema médico</p>
+                            <a href="{{ url_for('agregar_paciente') }}" class="btn btn-outline-primary">Agregar Paciente</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card">
+                        <div class="card-body">
+                            <h5 class="card-title">📊 Historial Médico</h5>
+                            <p class="card-text">Mantén un registro completo del historial médico</p>
+                            <a href="{{ url_for('listar_pacientes') }}" class="btn btn-outline-primary">Consultar Datos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <h3>Estadísticas del Sistema</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="stat-card">
+                            <h4>{{ pacientes_count }}</h4>
+                            <p>Pacientes Registrados</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stat-card">
+                            <h4>100%</h4>
+                            <p>Disponibilidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

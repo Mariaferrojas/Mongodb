@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">⚠️ Confirmar Eliminación</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h5>¿Está seguro que desea eliminar este paciente?</h5>
+                    <p class="mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+                
+                <div class="patient-info mb-4">
+                    <h6>Información del Paciente:</h6>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Nombre:</th>
+                            <td>{{ paciente.nombre }} {{ paciente.apellido }}</td>
+                        </tr>
+                        <tr>
+                            <th>Edad:</th>
+                            <td>{{ paciente.edad }} años</td>
+                        </tr>
+                        <tr>
+                            <th>Género:</th>
+                            <td>{{ paciente.genero }}</td>
+                        </tr>
+                        <tr>
+                            <th>Teléfono:</th>
+                            <td>{{ paciente.telefono }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email:</th>
+                            <td>{{ paciente.email or 'No registrado' }}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <form method="POST" action="{{ url_for('eliminar_paciente', paciente_id=paciente._id) }}">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('listar_pacientes') }}" class="btn btn-secondary me-md-2">
+                            ↩️ Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            🗑️ Confirmar Eliminación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
